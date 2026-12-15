@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>daniellecreates.ca cards</title>
+<meta name="claude:search" content="A preview of an online shop for sealed Pokémon and Magic: The Gathering products and single cards, priced in Canadian dollars. Shoppers filter by game and type, add items to a request list, and send a request to buy paid by e-transfer. Deep teal play-mat colours with items set in sleeve-like pockets, like flipping through a card binder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#140d10);--ink:light-dark(#18121a,#f6eef0);--mute:light-dark(#5e5560,#c2b4b8);
+--red:light-dark(#a3122a,#6e0a1c);--red2:light-dark(#7d0c1f,#4a0612);--yel:#ffcb05;--card:light-dark(#fff,#21171b);
+--line:light-dark(#e6dde0,#3a2b31);--soft:light-dark(#fbf3e1,#2a1d17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.preview{background:var(--yel);color:#18121a;text-align:center;padding:8px 16px;font-size:14px;font-weight:500}
+header{background:var(--red);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:0}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.logo b{color:var(--yel)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#ffe7ea;margin:16px 0 22px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#ffd9de}
+.stats strong{display:block;font-size:34px;font-weight:800;color:var(--yel);line-height:1}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:460px;margin-inline:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);color:#18121a}
+.btn.r{background:var(--red);color:#fff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#q{flex:1 1 220px}
+.count{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.art{background:var(--soft);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center}
+.art svg{width:86%;height:auto}
+.tag{font-size:13px;color:var(--mute)}
+.item h3{font-size:17px;font-weight:700;line-height:1.25}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto;flex-wrap:wrap}
+.price{font-size:22px;font-weight:800}
+.price small{font-size:13px;font-weight:500;color:var(--mute)}
+.add{display:flex;gap:6px;align-items:center}
+.add select{min-height:44px;padding:6px 8px;width:64px}
+.add .btn{padding:8px 14px}
+.inreq{font-size:13px;color:var(--red);font-weight:700;min-height:18px}
+:root[data-theme=dark] .inreq{color:var(--yel)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inreq{color:var(--yel)}}
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:24px}
+.steps div{border-top:4px solid var(--red);padding-top:12px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute)}
+.req{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:820px){.req{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-of-type{border-bottom:0}
+.li .x{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;min-height:44px;min-width:44px;text-decoration:underline}
+.li select{width:68px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding-top:12px;border-top:2px solid var(--ink);margin-top:6px}
+.empty{color:var(--mute);margin:8px 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--mute)}
+.err{color:#d0102e;font-weight:500;font-size:14px;min-height:20px}
+.done{background:var(--soft);border-radius:18px;padding:18px}
+.done pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,monospace;overflow-x:auto}
+.pill{position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pill[hidden]{display:none}
+footer{background:var(--red2);color:#ffdfe4;font-size:14px}
+footer p{margin:4px 0}
+@media(prefers-reduced-motion:no-preference){.item{transition:transform .15s}.item:hover{transform:translateY(-2px)}}
+
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0f4c4a;--ink:#f2fbf9;--mute:#b6d8d2;--card:#145f5c;--line:#2b7a75;--soft:#0b3c3a;--red:#ff7aa0;--red2:#082826;--yel:#ffd84d}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif}
+header{background:#0b3c3a}.hero p{color:var(--mute)}.stats div{color:var(--mute)}
+.btn.r{background:var(--red);color:#2a0a14}
+.chip{background:var(--soft);color:var(--ink)}.chip[aria-pressed=true]{background:var(--yel);color:#1b1b1b;border-color:var(--yel)}
+input,select,textarea{background:var(--soft);color:var(--ink)}
+.grid{background:#0b3c3a;padding:14px;border-radius:22px;box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
+.item{background:linear-gradient(160deg,#1b716c,#145f5c);border:2px solid rgba(255,255,255,.22);border-radius:14px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.05),0 3px 0 rgba(0,0,0,.25)}
+.art{background:#0f4c4a}
+.inreq{color:var(--yel)!important}
+.err{color:#ffb3c1}
+.how{background:#0b3c3a}.steps div{border-top-color:var(--yel)}
+.list{background:var(--card)}.done{background:#0b3c3a}.done pre{background:var(--card)}
+.total{border-top-color:var(--yel)}
+footer{background:#082826;color:var(--mute)}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="band top wrap"><div class="logo">daniellecreates<b>.ca</b> cards</div>
+    <nav><a href="#shop">Shop</a><a href="#how">How buying works</a><a href="#request">Your request</a></nav></div>
+  <div class="band wrap hero">
+    <div>
+      <h1>Sealed Pokémon and Magic, shipped across Canada</h1>
+      <p>Elite Trainer Boxes, booster boxes, Secret Lairs, Commander decks and a few singles from one collection. Pick what you want, send a request, and pay by Interac e-Transfer once it's confirmed.</p>
+      <div class="stats" id="stats"></div>
+      <p style="margin-top:22px"><a class="btn y" href="#shop">Browse the collection</a></p>
+    </div>
+    <svg viewBox="0 0 480 360" role="img" aria-label="A booster box, an Elite Trainer Box and a fan of trading cards">
+      <ellipse cx="250" cy="318" rx="210" ry="18" fill="#000" opacity=".22"/>
+      <!-- booster box -->
+      <polygon points="40,190 80,160 300,160 260,190" fill="#ffe27a"/>
+      <polygon points="260,190 300,160 300,280 260,310" fill="#c79a00"/>
+      <rect x="40" y="190" width="220" height="120" fill="#ffcb05"/>
+      <rect x="40" y="228" width="220" height="40" fill="#2f4f9e"/>
+      <circle cx="150" cy="248" r="13" fill="#fff"/><path d="M137 248h26" stroke="#2f4f9e" stroke-width="4"/><circle cx="150" cy="248" r="5" fill="#fff" stroke="#2f4f9e" stroke-width="3"/>
+      <rect x="40" y="190" width="220" height="6" fill="#fff" opacity=".35"/>
+      <!-- elite trainer box -->
+      <polygon points="300,120 326,100 436,100 410,120" fill="#ff8a8a"/>
+      <polygon points="410,120 436,100 436,286 410,306" fill="#7d0c1f"/>
+      <rect x="300" y="120" width="110" height="186" fill="#e33045"/>
+      <rect x="300" y="120" width="110" height="5" fill="#fff" opacity=".4"/>
+      <rect x="316" y="150" width="78" height="96" rx="6" fill="#fff" opacity=".92"/>
+      <circle cx="355" cy="198" r="26" fill="#ffcb05"/><circle cx="355" cy="198" r="10" fill="#e33045"/>
+      <rect x="316" y="262" width="78" height="10" rx="5" fill="#ffcb05"/>
+      <!-- fanned cards -->
+      <g transform="translate(150 40) rotate(-16)"><rect width="88" height="123" rx="7" fill="#3a2a22"/><rect x="7" y="7" width="74" height="109" rx="5" fill="#c6772b"/><ellipse cx="44" cy="61" rx="24" ry="34" fill="#5b3a1e"/></g>
+      <g transform="translate(196 22) rotate(-2)"><rect width="88" height="123" rx="7" fill="#ffcb05"/><rect x="7" y="7" width="74" height="52" rx="3" fill="#7ac7f0"/><circle cx="44" cy="40" r="15" fill="#fff6c9"/><rect x="7" y="66" width="74" height="6" rx="3" fill="#c79a00"/><rect x="7" y="78" width="54" height="6" rx="3" fill="#c79a00"/></g>
+      <g transform="translate(246 18) rotate(13)"><rect width="88" height="123" rx="7" fill="#1d1b24"/><rect x="7" y="7" width="74" height="109" rx="5" fill="#2b2733"/><circle cx="44" cy="61" r="26" fill="#d9c08a"/><circle cx="44" cy="61" r="17" fill="#1d1b24"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band wrap" id="shop">
+  <h2>The collection</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search by name or set" aria-label="Search">
+    <div class="chips" id="game" role="group" aria-label="Game">
+      <button class="chip" data-v="" aria-pressed="true">All games</button>
+      <button class="chip" data-v="Pokémon" aria-pressed="false">Pokémon</button>
+      <button class="chip" data-v="Magic" aria-pressed="false">Magic</button>
+    </div>
+    <div class="chips" id="type" role="group" aria-label="Type">
+      <button class="chip" data-v="" aria-pressed="true">Everything</button>
+      <button class="chip" data-v="Sealed" aria-pressed="false">Sealed</button>
+      <button class="chip" data-v="Single" aria-pressed="false">Singles</button>
+    </div>
+    <select id="sort" aria-label="Sort">
+      <option value="hi">Price, high to low</option>
+      <option value="lo">Price, low to high</option>
+      <option value="az">Name, A to Z</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How buying works</h2>
+    <div class="steps">
+      <div><b>Send a request</b><p>Add what you want and send your name, email and city. Nothing is charged.</p></div>
+      <div><b>We confirm by email</b><p>We check it's still here, put it on hold for you, and email your total with shipping.</p></div>
+      <div><b>Pay by e-Transfer</b><p>Send the total by Interac e-Transfer. We'll tell you where in the email.</p></div>
+      <div><b>We ship it</b><p>Packed with care and shipped with tracking, to addresses in Canada only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="request">
+  <h2>Your request</h2>
+  <div class="req">
+    <div class="list" id="list"></div>
+    <div id="formbox">
+      <form id="f" novalidate>
+        <div class="two">
+          <label for="nm">Name<input id="nm" autocomplete="name" required></label>
+          <label for="em">Email<input id="em" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label for="ct">City or town<input id="ct" autocomplete="address-level2" required></label>
+          <label for="pv">Province or territory<select id="pv" required><option value="">Choose</option></select></label>
+        </div>
+        <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <label for="ms">Anything else? (optional)<textarea id="ms" rows="3"></textarea></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn r" type="submit">Send request to buy</button>
+        <p class="note">Prices are in Canadian dollars and based on current market value. Shipping is added when we confirm. We only ship within Canada.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3>Request ready</h3>
+        <p id="donemsg">On the live site this goes straight to the shop's inbox. In this preview nothing was sent. Here's what it would say:</p>
+        <pre id="sum"></pre>
+        <p><button class="btn o" id="cp" type="button">Copy text</button> <button class="btn o" id="again" type="button">Start over</button> <span class="note" id="cpn"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Prices in CAD, based on current market value.</p>
+  <p>Shipping within Canada only. Payment by Interac e-Transfer after your order is confirmed.</p>
+</div></footer>
+
+<a class="btn y pill" id="pill" href="#request" hidden></a>
+
+<script>
+{
+// Set LIVE_URL to the Google Apps Script web app address to read live stock and send requests.
+const LIVE_URL='https://script.google.com/macros/s/AKfycbwvdU1d52G7GXUtP6dMchB4brZnxNLt3n3nTURwXaN1uKwBIXCkJdg7nLIE3C4nhKk/exec';
+const MARKUP=0.30;
+// [name, type S=sealed 1=single, game P/M, set, qty available, market price CAD]
+const RAW=[
+["Fates Collide Elite Trainer Box","S","P","Fates Collide",1,1763.93],
+["Universes Beyond: Warhammer 40,000 Commander Decks","S","M","Universes Beyond: Warhammer 40,000",1,1188.85],
+["151 Ultra-Premium Collection","S","P","Scarlet & Violet 151",3,1153.64],
+["Obsidian Flames Pokémon Center Elite Trainer Box","S","P","Obsidian Flames",2,918.37],
+["Modern Horizons 2 Collector Booster Box","S","M","Modern Horizons 2",1,911.59],
+["Secret Lair Drop: Heads I Win, Tails You Lose","S","M","Secret Lair",1,811.82],
+["Paldean Fates Pokémon Center Elite Trainer Box","S","P","Paldean Fates",2,770.49],
+["Silver Tempest Booster Box","S","P","Silver Tempest",1,730.59],
+["Paldea Evolved Booster Box","S","P","Paldea Evolved",2,698.71],
+["Mystery Booster Booster Box (Retail)","S","M","Mystery Booster",1,599.27],
+["Secret Lair x Marvel Superdrop","S","M","Secret Lair",1,597.26],
+["Time Spiral Remastered Draft Booster Box","S","M","Time Spiral Remastered",1,568.24],
+["Kaldheim Collector Booster Box","S","M","Kaldheim",2,559.79],
+["Prismatic Evolutions Pokémon Center Elite Trainer Box","S","P","Prismatic Evolutions",4,532.84],
+["Destined Rivals Pokémon Center Elite Trainer Box","S","P","Destined Rivals",2,520.26],
+["Phantasmal Flames Booster Box","S","P","Phantasmal Flames",1,513.46],
+["Commander 2021 Set of 5","S","M","Commander 2021",1,505.65],
+["Twilight Masquerade Booster Box","S","P","Twilight Masquerade",1,492.60],
+["Temporal Forces Booster Box","S","P","Temporal Forces",1,461.69],
+["Blooming Waters Premium Collection","S","P","Miscellaneous",4,null],
+["Heavy Hitters Premium Collection","S","P","Miscellaneous",3,450.69],
+["Stellar Crown Booster Box","S","P","Stellar Crown",1,430.93],
+["Ascended Heroes Pokémon Center Elite Trainer Box","S","P","Ascended Heroes",2,428.12],
+["Scarlet & Violet Booster Box","S","P","Scarlet & Violet Base Set",2,425.91],
+["Eevee Evolutions Premium Collection","S","P","Miscellaneous",1,422.99],
+["Celebrations Elite Trainer Box","S","P","Celebrations",2,409.94],
+["Paradox Rift Booster Box","S","P","Paradox Rift",1,400.69],
+["Theros Booster Box","S","M","Theros",1,394.07],
+["Mega Evolution Enhanced Booster Box","S","P","Mega Evolution",1,393.89],
+["30th Celebration Pokémon Center Elite Trainer Box","S","P","30th Celebration",4,392.18],
+["Costco Scarlet & Violet 151 5-Pack","S","P","Miscellaneous",1,387.83],
+["Kaldheim Set Booster Display","S","M","Kaldheim",1,373.21],
+["Costco Scarlet & Violet 151 (second listing)","S","P","Miscellaneous",4,369.21],
+["Ikoria: Lair of Behemoths Booster Box","S","M","Ikoria: Lair of Behemoths",1,367.61],
+["Adventures in the Forgotten Realms Draft Booster Box","S","M","Adventures in the Forgotten Realms",2,355.38],
+["Pokémon 151 Booster Box (Japanese)","S","P","Pokémon 151",12,353.06],
+["Black Bolt Pokémon Center Elite Trainer Box","S","P","Black Bolt",2,344.69],
+["Phantasmal Flames Pokémon Center Elite Trainer Box","S","P","Phantasmal Flames",2,342.42],
+["White Flare Pokémon Center Elite Trainer Box","S","P","White Flare",2,336.59],
+["Costco Prismatic Evolutions 2-Pack","S","P","Miscellaneous",2,332.42],
+["Surging Sparks Pokémon Center Elite Trainer Box","S","P","Surging Sparks",2,331.73],
+["Mega Charizard X ex Ultra Premium Collection","S","P","Miscellaneous",3,318.85],
+["Crown Zenith Booster Bundle","S","P","Crown Zenith",9,316.28],
+["Kaldheim Draft Booster Box","S","M","Kaldheim",3,315.77],
+["Strixhaven: School of Mages Set Booster Box","S","M","Strixhaven: School of Mages",1,280.25],
+["Zendikar Rising Set Booster Display","S","M","Zendikar Rising",2,278.74],
+["Mega Evolution Pokémon Center Elite Trainer Box (blue, Mega Lucario art)","S","P","Mega Evolution",2,276.82],
+["Mega Evolution Pokémon Center Elite Trainer Box (white, Mega Gardevoir art)","S","P","Mega Evolution",2,264.30],
+["Greninja ex Special Illustration Collection","S","P","Shrouded Fable",3,260.01],
+["Innistrad: Midnight Hunt Set Booster Box","S","M","Innistrad: Midnight Hunt",1,255.86],
+["Twilight Masquerade Pokémon Center Elite Trainer Box","S","P","Twilight Masquerade",4,255.19],
+["Costco Surging Sparks 2-Pack","S","P","Miscellaneous",2,252.68],
+["Kingdra ex Special Illustration Collection","S","P","Shrouded Fable",2,251.85],
+["Chaos Rising Booster Box","S","P","Chaos Rising",1,250.06],
+["Perfect Order Booster Box","S","P","Perfect Order",2,249.47],
+["Journey Together Pokémon Center Elite Trainer Box","S","P","Journey Together",4,249.16],
+["Delta Reign Booster Box","S","P","Delta Reign",2,246.55],
+["Zendikar Rising Draft Booster Box","S","M","Zendikar Rising",1,240.81],
+["Silver Tempest Elite Trainer Box","S","P","Silver Tempest",1,238.95],
+["Ravnica Allegiance Booster Box","S","M","Ravnica Allegiance",2,234.69],
+["Core Set 2020 Booster Box","S","M","Core Set 2020",1,233.54],
+["Chilling Reign Elite Trainer Box (Shadow Rider)","S","P","Chilling Reign",3,212.75],
+["Delta Reign Pokémon Center Elite Trainer Box","S","P","Delta Reign",2,203.33],
+["Shrouded Fable Pokémon Center Elite Trainer Box","S","P","Shrouded Fable",4,201.45],
+["Secret Lair x Arcane","S","M","Secret Lair",1,199.21],
+["VSTAR Universe Booster Box (Japanese)","S","P","VSTAR Universe",1,184.74],
+["Shiny Star V Booster Box (Japanese)","S","P","Shiny Star V",1,179.56],
+["Jumpstart Booster Box","S","M","Jumpstart",1,173.19],
+["Secret Lair Drop: Welcome to Cast…","S","M","Secret Lair",1,165.41],
+["Chaos Rising Pokémon Center Elite Trainer Box","S","P","Chaos Rising",2,163.78],
+["Mimikyu ex Box","S","P","Miscellaneous",2,163.56],
+["Crown Zenith Collection (Regieleki V)","S","P","Crown Zenith",2,162.21],
+["Crown Zenith Collection (Regidrago V)","S","P","Crown Zenith",2,162.15],
+["Pitch Black Pokémon Center Elite Trainer Box","S","P","Pitch Black",4,161.10],
+["Charizard ex Premium Collection","S","P","Miscellaneous",2,149.83],
+["Prismatic Evolutions Binder Collection","S","P","Prismatic Evolutions",1,149.54],
+["Fusion Strike 3 Pack Blister (Espeon)","S","P","Fusion Strike",10,143.90],
+["Secret Lair Drop: February Superdrop (Street Fighter)","S","M","Secret Lair",1,135.24],
+["Shiny Treasure ex Booster Box (Japanese)","S","P","Shiny Treasure ex",3,134.41],
+["Ascended Heroes Booster Bundle","S","P","Ascended Heroes",4,118.38],
+["Ancient Roar Booster Box (Japanese)","S","P","Ancient Roar",1,115.74],
+["Ravnica Allegiance Deck Builder's Toolkit","S","M","Ravnica Allegiance",1,108.19],
+["Prismatic Evolutions Booster Bundle","S","P","Prismatic Evolutions",7,107.79],
+["Costco Ascended Heroes Mini Tins 5-Pack","S","P","Miscellaneous",2,104.51],
+["Secret Lair Drop: Phyrexian Praetors","S","M","Secret Lair",2,103.01],
+["Ravnica Allegiance Bundle","S","M","Ravnica Allegiance",1,101.24],
+["Duel Decks: Merfolk vs. Goblins","S","M","Duel Decks: Merfolk vs. Goblins",1,99.09],
+["Dominaria Bundle","S","M","Dominaria",1,98.96],
+["Ravnica Allegiance Guild Kit: Orzhov","S","M","Ravnica Allegiance",1,98.18],
+["Modern Horizons 2 Prerelease Pack","S","M","Modern Horizons 2",1,97.44],
+["Mega Venusaur ex Premium Collection","S","P","Miscellaneous",1,96.42],
+["Future Flash Booster Box (Japanese)","S","P","Future Flash",3,95.88],
+["30th Celebration Booster Bundle","S","P","30th Celebration",3,92.00],
+["Perfect Order Elite Trainer Box","S","P","Perfect Order",1,90.23],
+["Secret Lair Drop: February Superdrop (Yoko Shimizu)","S","M","Secret Lair",1,88.63],
+["Mega Evolution Booster Bundle","S","P","Mega Evolution",1,88.60],
+["Brilliant Stars 3 Pack Blister (Glaceon)","S","P","Brilliant Stars",1,85.14],
+["Brilliant Stars 3 Pack Blister (Leafeon)","S","P","Brilliant Stars",1,84.75],
+["Prismatic Evolutions Surprise Box","S","P","Prismatic Evolutions",2,84.16],
+["Secret Lair Drop: Artist Series: Mark Poole","S","M","Secret Lair",2,81.54],
+["Secret Lair Drop: February Superdrop (Kaito Shizuki)","S","M","Secret Lair",1,75.70],
+["Fall 2025 Collector Chest","S","P","Miscellaneous",1,70.26],
+["Prismatic Evolutions Mini Tin (Sylveon)","S","P","Prismatic Evolutions",2,59.95],
+["Delta Reign Booster Bundle","S","P","Delta Reign",1,56.82],
+["Prismatic Evolutions Mini Tin (Umbreon)","S","P","Prismatic Evolutions",2,56.82],
+["Prismatic Evolutions Mini Tin (Leafeon)","S","P","Prismatic Evolutions",2,56.08],
+["Prismatic Evolutions Mini Tin (Espeon)","S","P","Prismatic Evolutions",2,55.43],
+["Perfect Order Booster Bundle","S","P","Perfect Order",1,54.72],
+["Prismatic Evolutions Mini Tin (Glaceon)","S","P","Prismatic Evolutions",2,54.32],
+["Prismatic Evolutions Mini Tin (Vaporeon)","S","P","Prismatic Evolutions",2,53.81],
+["Throne of Eldraine Brawl Deck: Savage Hunger","S","M","Throne of Eldraine",1,52.18],
+["Pokémon Day 2026 Collection","S","P","Miscellaneous",4,51.79],
+["Throne of Eldraine Brawl Deck: Knights' Charge","S","M","Throne of Eldraine",1,51.58],
+["Prismatic Evolutions Mini Tin (Flareon)","S","P","Prismatic Evolutions",2,49.08],
+["Core Set 2020 Prerelease Pack","S","M","Core Set 2020",1,48.71],
+["Prismatic Evolutions Mini Tin (Jolteon)","S","P","Prismatic Evolutions",2,46.62],
+["30th Celebration Poster Collection","S","P","30th Celebration",3,41.96],
+["Throne of Eldraine Brawl Deck: Wild Bounty","S","M","Throne of Eldraine",1,41.08],
+["Magic Origins Clash Pack","S","M","Magic Origins",1,39.31],
+["Global Series: Jiang Yanggu & Mu Yanling","S","M","Global Series",1,32.07],
+["30th Celebration Knock Out Collection","S","P","30th Celebration",2,31.64],
+["Murkrow","1","P","Neo Revelation, Common #46",1,59.84],
+["Lady Evangela","1","M","Legends",1,56.14],
+["Solitude","1","M","Modern Horizons 2, Mythic #32",1,51.71],
+["City of Solitude","1","M","Visions",1,33.23],
+["Sterling Grove","1","M","Judge Promos #9",2,28.54],
+["2024 Illustration Contest Promo, Feraligatr (sealed)","1","P","Scarlet & Violet Promo",1,23.35],
+["Charizard VSTAR","1","P","Brilliant Stars, Ultra Rare 018/172",1,23.29],
+["Pikachu (Japanese)","1","P","Scarlet & Violet Promo JP, 001/SV-P",1,20.43],
+["Koga's Weedle (Japanese)","1","P","Gym Challenge (Japanese), Common 013",1,18.03],
+["Pikachu","1","P","McDonald's Promos, 006/015",1,12.55],
+["Hullbreaker Horror","1","M","Innistrad: Crimson Vow, Rare #63",1,12.02],
+["Llanowar Elves","1","M","Unlimited Edition",4,11.95],
+["Citanul Druid","1","M","Antiquities",2,11.38],
+["Worms of the Earth","1","M","The Dark",4,9.64],
+["Baron Sengir","1","M","Homelands",1,6.82],
+["Tracker","1","M","The Dark",1,6.48],
+["Ceruledge (Pokémon Day promo)","1","P","Promo 040/091",2,6.10],
+["Pikachu","1","P","McDonald's Promos, 002/015",1,5.51],
+["Meddling Mage (Borderless)","1","M","Double Masters, Rare #355",2,4.65],
+["Ponder","1","M","Magic 2010, Common #68",4,3.48],
+["Fatal Push","1","M","FNM Promos #8",4,2.65],
+["Misfortune","1","M","Alliances",4,1.98],
+["Sanctum Prelate","1","M","Buy-A-Box Promos #491",2,1.08],
+["Emberwilde Djinn","1","M","Mirage",4,0.84],
+["Koga's Kakuna (Japanese)","1","P","Gym Challenge (Japanese), Uncommon 014",1,null]
+];
+let items=RAW.map((r,i)=>({id:'i'+i,name:r[0],type:r[1]==='1'?'Single':'Sealed',game:r[2]==='P'?'Pokémon':'Magic',set:r[3],qty:r[4],
+  price:r[5]==null?null:Math.round(r[5]*(1+MARKUP)*100)/100}));
+let byId=Object.fromEntries(items.map(x=>[x.id,x]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+const $=id=>document.getElementById(id);
+
+function kind(x){
+  if(x.type==='Single')return'card';const n=x.name.toLowerCase();
+  if(n.includes('elite trainer'))return'etb';if(n.includes('tin'))return'tin';if(n.includes('blister'))return'blister';
+  if(/deck|commander|clash|global series|guild kit|toolkit/.test(n))return'deck';
+  if(/booster box|display/.test(n))return'bbox';if(/bundle|prerelease|pack|surprise|chest/.test(n))return'bundle';return'coll';
+}
+function box(x,y,w,h,d,a,b,c,band){return `<polygon points="${x},${y} ${x+d},${y-d*.75} ${x+w+d},${y-d*.75} ${x+w},${y}" fill="${c}"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.75} ${x+w+d},${y+h-d*.75} ${x+w},${y+h}" fill="${b}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${a}"/>`+(band?`<rect x="${x}" y="${y+h*.4}" width="${w}" height="${h*.22}" fill="${band}"/>`:'')}
+function art(x){
+  const P=x.game==='Pokémon',a=P?'#ffcb05':'#c6772b',b=P?'#c79a00':'#7a4516',c=P?'#ffe27a':'#e2a86a',band=P?'#2f4f9e':'#2b2420';
+  const k=kind(x);let s='';
+  if(k==='bbox')s=box(16,34,80,44,14,a,b,c,band);
+  else if(k==='etb')s=box(38,16,40,64,12,P?'#e33045':a,P?'#7d0c1f':b,P?'#ff8a8a':c,P?'#ffcb05':band);
+  else if(k==='bundle')s=box(32,40,52,38,12,a,b,c,band);
+  else if(k==='coll')s=box(14,48,84,30,12,a,b,c,band);
+  else if(k==='deck')s=box(40,26,34,52,10,band,'#111',P?'#4f6fc0':'#4a4038',a);
+  else if(k==='tin')s=`<rect x="30" y="30" width="60" height="48" rx="12" fill="${b}"/><rect x="30" y="26" width="60" height="44" rx="12" fill="${a}"/><circle cx="60" cy="48" r="11" fill="#fff" opacity=".85"/>`;
+  else if(k==='blister')s=`<rect x="34" y="8" width="52" height="72" rx="5" fill="${band}"/>`+[0,1,2].map(i=>`<rect x="${39+i*14}" y="${30-i*3}" width="14" height="42" rx="2" fill="${i===1?c:a}"/>`).join('');
+  else s=`<g transform="rotate(-6 60 44)"><rect x="38" y="8" width="44" height="62" rx="4" fill="${P?'#ffcb05':'#2b2420'}"/><rect x="42" y="12" width="36" height="28" rx="2" fill="${P?'#7ac7f0':'#c6772b'}"/><rect x="42" y="45" width="36" height="4" rx="2" fill="${P?'#c79a00':'#7a4516'}"/><rect x="42" y="53" width="26" height="4" rx="2" fill="${P?'#c79a00':'#7a4516'}"/></g>`;
+  return `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="82" rx="46" ry="5" fill="#000" opacity=".15"/>${s}</svg>`;
+}
+
+let req={};try{req=JSON.parse(localStorage.getItem('cardreq')||'{}')}catch(e){req={}}
+for(const k in req)if(!byId[k])delete req[k];
+const save=()=>{try{localStorage.setItem('cardreq',JSON.stringify(req))}catch(e){}};
+const st={q:'',game:'',type:'',sort:'hi'};
+
+function renderStats(){const sealed=items.filter(x=>x.type==='Sealed').length;
+$('stats').innerHTML=[[items.length,'items listed'],[sealed,'sealed products'],[items.length-sealed,'single cards']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('');}
+
+function renderGrid(){
+  const q=st.q.trim().toLowerCase();
+  let list=items.filter(x=>(!st.game||x.game===st.game)&&(!st.type||x.type===st.type)&&(!q||(x.name+' '+x.set).toLowerCase().includes(q)));
+  const pv=x=>x.price==null?-1:x.price;
+  list.sort(st.sort==='az'?(a,b)=>a.name.localeCompare(b.name):st.sort==='lo'?(a,b)=>(x=>x<0?1e9:x)(pv(a))-(x=>x<0?1e9:x)(pv(b)):(a,b)=>pv(b)-pv(a));
+  $('count').textContent=list.length===1?'1 item':list.length+' items';
+  $('grid').innerHTML=list.length?list.map(x=>{
+    const opts=Array.from({length:x.qty},(_,i)=>`<option>${i+1}</option>`).join('');
+    return `<article class="item"><div class="art">${art(x)}</div>
+      <div class="tag">${esc(x.game)} · ${x.type==='Single'?'Single card':'Sealed'} · ${x.qty} available</div>
+      <h3>${esc(x.name)}</h3><div class="tag">${esc(x.set)}</div>
+      <div class="inreq" id="r-${x.id}">${req[x.id]?req[x.id]+' in your request':''}</div>
+      <div class="row"><div class="price">${x.price==null?'<small>Price on request</small>':fmt(x.price)}</div>
+      <div class="add">${x.qty>1?`<select id="q-${x.id}" aria-label="How many">${opts}</select>`:''}<button class="btn r" data-add="${x.id}">Add</button></div></div></article>`}).join('')
+    :'<p class="empty">Nothing matches that. Try another search.</p>';
+}
+
+function renderList(){
+  const ids=Object.keys(req);
+  const n=ids.reduce((s,k)=>s+req[k],0);
+  $('pill').hidden=!n;$('pill').textContent=`Your request (${n})`;
+  if(!ids.length){$('list').innerHTML='<p class="empty">Nothing added yet. Tap Add on anything in the collection.</p>';return}
+  let tot=0,unpriced=false;
+  const rows=ids.map(k=>{const x=byId[k],q=req[k];if(x.price==null)unpriced=true;else tot+=x.price*q;
+    const o=Array.from({length:x.qty},(_,i)=>`<option${i+1===q?' selected':''}>${i+1}</option>`).join('');
+    return `<div class="li"><div><b>${esc(x.name)}</b><div class="tag">${x.price==null?'Price on request':fmt(x.price)+' each'}</div></div>
+      <select data-qty="${k}" aria-label="Quantity">${o}</select><button class="x" data-rm="${k}">Remove</button></div>`}).join('');
+  $('list').innerHTML=rows+`<div class="total"><span>Items</span><span>${fmt(Math.round(tot*100)/100)}</span></div>
+    <p class="note">${unpriced?'Some items are priced on request. ':''}Shipping is added when we confirm.</p>`;
+}
+
+function setChips(gid,key){$(gid).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  st[key]=b.dataset.v;for(const c of $(gid).children)c.setAttribute('aria-pressed',c===b);renderGrid()})}
+setChips('game','game');setChips('type','type');
+$('q').addEventListener('input',e=>{st.q=e.target.value;renderGrid()});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;renderGrid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add,x=byId[id];
+  const sel=$('q-'+id);const want=sel?+sel.value:1;req[id]=Math.min(x.qty,(req[id]||0)+want);save();
+  $('r-'+id).textContent=req[id]+' in your request';renderList()});
+$('list').addEventListener('change',e=>{const k=e.target.dataset.qty;if(!k)return;req[k]=+e.target.value;save();renderList();const r=$('r-'+k);if(r)r.textContent=req[k]+' in your request'});
+$('list').addEventListener('click',e=>{const k=e.target.dataset.rm;if(!k)return;delete req[k];save();renderList();const r=$('r-'+k);if(r)r.textContent=''});
+
+const PROV=['Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon'];
+$('pv').insertAdjacentHTML('beforeend',PROV.map(p=>`<option>${p}</option>`).join(''));
+
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim();const ids=Object.keys(req);
+  let m='';
+  if(!ids.length)m='Add at least one item first.';
+  else if(!v('nm'))m='Please add your name.';
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em')))m='Please check your email address.';
+  else if(!v('ct')||!v('pv'))m='Please add your city and province.';
+  $('err').textContent=m;if(m)return;
+  let tot=0;const lines=ids.map(k=>{const x=byId[k],q=req[k];if(x.price!=null)tot+=x.price*q;
+    return `${q} x ${x.name} (${x.price==null?'price on request':fmt(x.price)+' each'})`});
+  $('sum').textContent=`Request to buy\nName: ${v('nm')}\nEmail: ${v('em')}\nShips to: ${v('ct')}, ${v('pv')}\n\n${lines.join('\n')}\n\nItems total: ${fmt(Math.round(tot*100)/100)} plus shipping`+(v('ms')?`\n\nNote: ${v('ms')}`:'');
+  if(LIVE_URL){
+    if(v('hp'))return;
+    const btn=$('f').querySelector('[type=submit]');btn.disabled=true;$('err').textContent='Sending…';
+    const body={name:v('nm'),email:v('em'),city:v('ct'),province:v('pv'),note:v('ms'),items:ids.map(k=>({name:byId[k].name,set:byId[k].set,qty:req[k]}))};
+    fetch(LIVE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+      .then(r=>r.json()).then(j=>{if(!j.ok)throw 0;$('err').textContent='';
+        $('donemsg').textContent='Thanks! Your request is in. We\'ll email you to confirm what\'s available, your total with shipping, and how to pay. Here\'s a copy:';
+        req={};save();renderList();renderGrid();$('f').hidden=true;$('done').hidden=false;$('done').scrollIntoView?.({block:'nearest'})})
+      .catch(()=>{$('err').textContent='That didn\'t go through. Please try again in a minute.'})
+      .finally(()=>{btn.disabled=false});
+    return;
+  }
+  $('f').hidden=true;$('done').hidden=false;$('done').scrollIntoView?.({block:'nearest'});
+});
+$('cp').addEventListener('click',()=>{navigator.clipboard.writeText($('sum').textContent).then(()=>{$('cpn').textContent='Copied'},()=>{$('cpn').textContent='Copy didn\'t work here; select the text instead.'})});
+$('again').addEventListener('click',()=>{$('f').hidden=false;$('done').hidden=true;$('cpn').textContent=''});
+
+renderStats();renderGrid();renderList();
+if(LIVE_URL){fetch(LIVE_URL).then(r=>r.json()).then(j=>{
+  const num=s=>{const n=parseFloat(String(s).replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?n:null};
+  const list=(j.items||[]).filter(x=>x.status==='Available'&&+x.qty>0).map((x,i)=>({id:'i'+i,name:String(x.name),type:x.type==='Single'?'Single':'Sealed',game:x.game==='Magic'?'Magic':'Pokémon',set:String(x.set||''),qty:Math.max(1,parseInt(x.qty)||1),price:num(x.price)}));
+  if(!list.length)return;
+  const keep={};for(const k in req){const o=byId[k];const n=o&&list.find(x=>x.name===o.name&&x.set===o.set);if(n)keep[n.id]=Math.min(n.qty,req[k])}
+  items=list;byId=Object.fromEntries(items.map(x=>[x.id,x]));req=keep;save();renderStats();renderGrid();renderList();
+}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
